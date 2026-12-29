@@ -1,4 +1,3 @@
-
 """
 Exercise 05: np.where and Conditional Selection
 """
@@ -7,9 +6,7 @@ import numpy as np
 
 
 def main():
-    products = np.array([
-        "Laptop", "Mouse", "Keyboard", "Webcam", "Monitor"
-    ])
+    products = np.array(["Laptop", "Mouse", "Keyboard", "Webcam", "Monitor"])
 
     june_sales = np.array([172, 115, 245, 62, 350])
 
@@ -18,11 +15,7 @@ def main():
     print("=" * 60)
 
     # Task 1: Binary classification
-    status = np.where(
-        june_sales >= 200,
-        "High Performer",
-        "Standard"
-    )
+    status = np.where(june_sales >= 200, "High Performer", "Standard")
 
     print("\n1. Product classification:")
 
@@ -48,11 +41,7 @@ def main():
         print(f"{product}: {category}")
 
     # Task 3: Replace low sales with zero
-    adjusted_sales = np.where(
-        june_sales < 100,
-        0,
-        june_sales
-    )
+    adjusted_sales = np.where(june_sales < 100, 0, june_sales)
 
     print("\n3. Adjusted sales:", adjusted_sales)
 

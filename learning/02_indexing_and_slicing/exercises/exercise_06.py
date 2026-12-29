@@ -1,4 +1,3 @@
-
 """
 Exercise 06: Views vs Copies
 """
@@ -7,12 +6,14 @@ import numpy as np
 
 
 def main():
-    sales = np.array([
-        [120, 135, 128, 150],
-        [80, 82, 90, 95],
-        [200, 195, 210, 220],
-        [45, 50, 48, 55],
-    ])
+    sales = np.array(
+        [
+            [120, 135, 128, 150],
+            [80, 82, 90, 95],
+            [200, 195, 210, 220],
+            [45, 50, 48, 55],
+        ]
+    )
 
     print("=" * 60)
     print("EXERCISE 06: VIEWS VS COPIES")
@@ -43,18 +44,12 @@ def main():
     print("Modified copy:\n", sales_copy)
 
     # Task 4: Verify independent memory
-    print(
-        "\n4. Copy shares memory:",
-        np.shares_memory(sales, sales_copy)
-    )
+    print("\n4. Copy shares memory:", np.shares_memory(sales, sales_copy))
 
     # Task 5: Advanced indexing creates a copy
     fancy_copy = sales[[0, 2], :]
 
-    print(
-        "\n5. Fancy indexing shares memory:",
-        np.shares_memory(sales, fancy_copy)
-    )
+    print("\n5. Fancy indexing shares memory:", np.shares_memory(sales, fancy_copy))
 
 
 if __name__ == "__main__":

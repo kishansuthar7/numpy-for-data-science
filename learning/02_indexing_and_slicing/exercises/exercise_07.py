@@ -1,4 +1,3 @@
-
 """
 Exercise 07: Combined Data Selection
 """
@@ -7,17 +6,17 @@ import numpy as np
 
 
 def main():
-    products = np.array([
-        "Laptop", "Mouse", "Keyboard", "Webcam", "Monitor"
-    ])
+    products = np.array(["Laptop", "Mouse", "Keyboard", "Webcam", "Monitor"])
 
-    sales = np.array([
-        [120, 135, 128, 150, 160, 172],
-        [80, 82, 90, 95, 110, 115],
-        [200, 195, 210, 220, 230, 245],
-        [45, 50, 48, 55, 60, 62],
-        [300, 310, 305, 320, 330, 350],
-    ])
+    sales = np.array(
+        [
+            [120, 135, 128, 150, 160, 172],
+            [80, 82, 90, 95, 110, 115],
+            [200, 195, 210, 220, 230, 245],
+            [45, 50, 48, 55, 60, 62],
+            [300, 310, 305, 320, 330, 350],
+        ]
+    )
 
     print("=" * 60)
     print("EXERCISE 07: COMBINED DATA SELECTION")

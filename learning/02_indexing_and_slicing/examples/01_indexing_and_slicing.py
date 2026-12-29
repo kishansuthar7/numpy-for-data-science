@@ -122,9 +122,7 @@ def main() -> None:
 
     selected_products = sales[[0, 2, 4], :]
 
-    selected_product_names = [
-        products[index] for index in [0, 2, 4]
-    ]
+    selected_product_names = [products[index] for index in [0, 2, 4]]
 
     print("Selected products:", selected_product_names)
     print("Selected sales:\n", selected_products)
@@ -142,8 +140,7 @@ def main() -> None:
     high_performing_products = sales[high_performing_mask]
 
     high_performing_names = [
-        products[index]
-        for index in np.where(high_performing_mask)[0]
+        products[index] for index in np.where(high_performing_mask)[0]
     ]
 
     print("June sales:", june_sales)

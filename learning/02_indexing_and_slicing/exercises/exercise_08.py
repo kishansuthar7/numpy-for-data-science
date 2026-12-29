@@ -1,4 +1,3 @@
-
 """
 Exercise 08: Mini Project - Retail Sales Intelligence
 
@@ -18,27 +17,29 @@ import numpy as np
 
 
 def main():
-    products = np.array([
-        "Laptop",
-        "Mouse",
-        "Keyboard",
-        "Webcam",
-        "Monitor",
-        "Printer",
-    ])
+    products = np.array(
+        [
+            "Laptop",
+            "Mouse",
+            "Keyboard",
+            "Webcam",
+            "Monitor",
+            "Printer",
+        ]
+    )
 
-    months = np.array([
-        "Jan", "Feb", "Mar", "Apr", "May", "Jun"
-    ])
+    months = np.array(["Jan", "Feb", "Mar", "Apr", "May", "Jun"])
 
-    sales = np.array([
-        [120, 135, 128, 150, 160, 172],
-        [80, 82, 90, 95, 110, 115],
-        [200, 195, 210, 220, 230, 245],
-        [45, 50, 48, 55, 60, 62],
-        [300, 310, 305, 320, 330, 350],
-        [60, 65, 70, 72, 80, 90],
-    ])
+    sales = np.array(
+        [
+            [120, 135, 128, 150, 160, 172],
+            [80, 82, 90, 95, 110, 115],
+            [200, 195, 210, 220, 230, 245],
+            [45, 50, 48, 55, 60, 62],
+            [300, 310, 305, 320, 330, 350],
+            [60, 65, 70, 72, 80, 90],
+        ]
+    )
 
     print("=" * 70)
     print("RETAIL SALES INTELLIGENCE DASHBOARD")
@@ -149,10 +150,7 @@ def main():
 
     sales_backup = sales.copy()
 
-    print(
-        "Shares memory:",
-        np.shares_memory(sales, sales_backup)
-    )
+    print("Shares memory:", np.shares_memory(sales, sales_backup))
 
     print("Backup created successfully.")
 
