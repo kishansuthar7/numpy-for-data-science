@@ -66,6 +66,7 @@ by month.
 - Business-day functions support weekmasks and explicit holidays. They do not automatically know a country's complete public-holiday calendar.
 - NumPy datetime64 does not store timezone-aware timestamps. Normalize timezone-aware source timestamps before converting them to NumPy datetime arrays.
 - Day-level business-day functions use datetime64[D] inputs.
+- The delivery SLA example uses a 5-calendar-day commitment (order_date + 5 days). The business-day calculation in section 6 is separate and does not determine SLA status.
 - Calendar arithmetic and elapsed-time arithmetic are different: a month is not a fixed duration in seconds.
 
 ## Practical Project

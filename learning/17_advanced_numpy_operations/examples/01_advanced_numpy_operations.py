@@ -6,14 +6,22 @@ import numpy as np
 
 
 def finite_vector(values: object, name: str) -> np.ndarray:
-    """Return a validated, non-empty, finite one-dimensional array."""
+    """Return a validated, non-empty, finite, real numeric vector."""
     try:
-        array = np.asarray(values, dtype=np.float64)
+        array = np.asarray(values)
     except (TypeError, ValueError) as exc:
-        raise ValueError(f"{name} must contain numeric values.") from exc
+        raise ValueError(f"{name} must contain real numeric values.") from exc
+
+    if not np.issubdtype(array.dtype, np.number) or np.issubdtype(
+        array.dtype, np.complexfloating
+    ):
+        raise ValueError(f"{name} must contain real numeric values.")
 
     if array.ndim != 1 or array.size == 0:
         raise ValueError(f"{name} must be a non-empty 1D array.")
+
+    with np.errstate(over="ignore", invalid="ignore"):
+        array = array.astype(np.float64, copy=False)
 
     if not np.isfinite(array).all():
         raise ValueError(f"{name} must contain finite values.")

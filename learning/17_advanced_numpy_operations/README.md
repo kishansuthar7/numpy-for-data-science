@@ -37,11 +37,19 @@ The windows overlap and share memory with the original array.
 
 ### Top-k selection
 Use argpartition for candidate selection and argsort
-to order only those candidates.
+to order only those candidates. If equal scores straddle the top-K cutoff,
+argpartition may select any members of that tie. The order of tied scores is
+not a guaranteed tie-break. Use lexsort when deterministic tie handling matters.
 
 ### Performance
 Prefer native NumPy operations over Python loops.
 np.vectorize is convenient but is not a performance optimization.
+
+## Input contract
+
+The reusable numerical helpers accept non-empty, one-dimensional, finite,
+real numeric arrays. Numeric strings, boolean arrays, complex values, NaN,
+and infinities are rejected.
 
 ## Run commands
 

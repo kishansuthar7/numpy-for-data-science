@@ -105,7 +105,8 @@ def main() -> None:
     print("Right insertion positions:", right_positions)
 
     print("\n6. MULTI-KEY SORTING WITH LEXSORT")
-    # The last key is primary: revenue descending, then transaction ID ascending.
+    # Primary to secondary: store ascending, revenue descending,
+    # then transaction ID ascending.
     multi_key_order = np.lexsort((transaction_ids, -revenue, stores))
     print("Store, revenue-descending, transaction-ID order:")
     for position in multi_key_order:

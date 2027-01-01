@@ -13,6 +13,21 @@ Values  -> Units sold
 import numpy as np
 
 
+def classify_june_sales(
+    june_sales: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Classify sales strictly above 200 units as high performers."""
+    high_performing_mask = june_sales > 200
+
+    performance_labels = np.where(
+        high_performing_mask,
+        "High Performer",
+        "Standard",
+    )
+
+    return high_performing_mask, performance_labels
+
+
 def print_section(title: str) -> None:
     """Print a formatted section heading."""
     print("\n" + "=" * 65)
@@ -135,7 +150,7 @@ def main() -> None:
 
     june_sales = sales[:, 5]
 
-    high_performing_mask = june_sales > 200
+    high_performing_mask, performance_labels = classify_june_sales(june_sales)
 
     high_performing_products = sales[high_performing_mask]
 
@@ -156,12 +171,6 @@ def main() -> None:
     # ---------------------------------------------------------
 
     print_section("9. NP.WHERE()")
-
-    performance_labels = np.where(
-        june_sales >= 200,
-        "High Performer",
-        "Standard",
-    )
 
     for product, label in zip(
         products,

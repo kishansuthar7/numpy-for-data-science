@@ -32,41 +32,52 @@ def print_report(report: dict) -> None:
     print("Observation count:", report["sales"].shape[0])
     print("Product count:", report["sales"].shape[1])
     print("Missing observations:", int(report["missing_counts"].sum()))
+    print("\nESTIMATION NOTE")
+    print(
+        "Sales and revenue metrics below include product-column mean-imputed "
+        "values. Treat them as estimates, not fully observed transaction totals."
+    )
 
-    print("\nPRODUCT PERFORMANCE")
+    print("\nPRODUCT PERFORMANCE (ESTIMATES INCLUDING IMPUTATION)")
 
     for index, name in enumerate(PRODUCT_NAMES):
         print(
             f"{name}: "
-            f"{report['product_units'][index]:.2f} units | "
-            f"Revenue: {report['product_revenue'][index]:.2f} | "
+            f"Estimated units: {report['product_units'][index]:.2f} | "
+            f"Estimated revenue: {report['product_revenue'][index]:.2f} | "
             f"Imputed values: {report['missing_counts'][index]}"
         )
 
-    print("\nCATEGORY PERFORMANCE")
+    print("\nCATEGORY PERFORMANCE (ESTIMATED)")
 
     for index, name in enumerate(CATEGORY_NAMES):
         print(
             f"{name}: "
-            f"{report['category_units'][index]:.2f} units | "
-            f"Revenue: {report['category_revenue'][index]:.2f}"
+            f"Estimated units: {report['category_units'][index]:.2f} | "
+            f"Estimated revenue: {report['category_revenue'][index]:.2f}"
         )
 
     print("\nBUSINESS SUMMARY")
-    print("Total units sold:", round(float(report["daily_units"].sum()), 2))
-    print("Total revenue:", round(float(report["total_revenue"]), 2))
+    print(
+        "Estimated total units (including imputation):",
+        round(float(report["daily_units"].sum()), 2),
+    )
+    print(
+        "Estimated total revenue (including imputation):",
+        round(float(report["total_revenue"]), 2),
+    )
 
     top_indices = report["top_product_indices"]
 
-    print("\nTOP THREE PRODUCTS")
+    print("\nTOP THREE PRODUCTS BY ESTIMATED UNITS")
 
     for rank, index in enumerate(top_indices, start=1):
         print(
             f"{rank}. {PRODUCT_NAMES[index]}: "
-            f"{report['product_units'][index]:.2f} units"
+            f"Estimated units: {report['product_units'][index]:.2f}"
         )
 
-    print("\nWEEKDAY REVENUE")
+    print("\nWEEKDAY REVENUE (ESTIMATED)")
 
     for index, name in enumerate(WEEKDAY_NAMES):
         print(
@@ -81,7 +92,7 @@ def print_report(report: dict) -> None:
     print("Daily slope:", round(float(report["trend_coefficients"][1]), 4))
     print("In-sample RMSE:", round(float(report["trend_rmse"]), 4))
 
-    print("\nNEXT SEVEN DAYS: BASELINE FORECAST")
+    print("\nNEXT SEVEN DAYS: BASELINE REVENUE FORECAST (ESTIMATED)")
 
     for date, revenue in zip(
         report["forecast_dates"],

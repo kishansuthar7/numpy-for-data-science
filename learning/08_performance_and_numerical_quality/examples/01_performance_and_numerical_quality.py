@@ -17,17 +17,44 @@ from time import perf_counter
 import numpy as np
 
 
+def _validate_transform_values(values: np.ndarray) -> np.ndarray:
+    """Validate real, finite, non-negative numerical transform inputs."""
+    array = np.asarray(values)
+
+    if array.ndim == 0:
+        raise ValueError("Transform inputs must have at least one dimension.")
+
+    if not np.issubdtype(array.dtype, np.number) or np.issubdtype(
+        array.dtype, np.complexfloating
+    ):
+        raise TypeError("Transform inputs must contain real numeric values.")
+
+    array = array.astype(np.float64, copy=False)
+
+    if not np.isfinite(array).all():
+        raise ValueError("Transform inputs must contain only finite values.")
+
+    if np.any(array < 0):
+        raise ValueError("Transform inputs must be non-negative.")
+
+    return array
+
+
 def python_loop_transform(values: np.ndarray) -> np.ndarray:
-    """Apply a numerical transformation with a Python loop."""
-    result = np.empty(values.shape, dtype=np.float64)
-    for index, value in enumerate(values):
+    """Apply a validated numerical transformation using a Python loop."""
+    validated_values = _validate_transform_values(values)
+    result = np.empty(validated_values.shape, dtype=np.float64)
+
+    for index, value in np.ndenumerate(validated_values):
         result[index] = float(value) * 1.25 + math.sqrt(float(value))
+
     return result
 
 
 def vectorized_transform(values: np.ndarray) -> np.ndarray:
-    """Apply the same transformation using NumPy."""
-    return values * 1.25 + np.sqrt(values)
+    """Apply the validated numerical transformation using NumPy."""
+    validated_values = _validate_transform_values(values)
+    return validated_values * 1.25 + np.sqrt(validated_values)
 
 
 def benchmark(
@@ -35,13 +62,22 @@ def benchmark(
     values: np.ndarray,
     repeats: int = 5,
 ) -> float:
-    """Return median execution time after a warm-up run."""
+    """Return median execution time after validating the repeat count."""
+    if (
+        isinstance(repeats, (bool, np.bool_))
+        or not isinstance(repeats, (int, np.integer))
+        or repeats < 1
+    ):
+        raise ValueError("repeats must be a positive integer.")
+
     function(values)
     durations = []
+
     for _ in range(repeats):
         start = perf_counter()
         function(values)
         durations.append(perf_counter() - start)
+
     return median(durations)
 
 

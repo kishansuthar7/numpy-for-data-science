@@ -14,6 +14,7 @@ import numpy as np
 def safe_nanmean(values: np.ndarray, axis: int) -> np.ndarray:
     """Calculate a NaN-aware mean without warnings for all-missing slices."""
     array = np.asarray(values, dtype=np.float64)
+    array = np.where(np.isfinite(array), array, np.nan)
     valid_counts = np.sum(~np.isnan(array), axis=axis)
     totals = np.nansum(array, axis=axis)
     return np.divide(
@@ -31,6 +32,7 @@ def median_impute_by_column(
     array = np.asarray(values, dtype=np.float64).copy()
     if array.ndim != 2:
         raise ValueError("values must be a two-dimensional matrix")
+    array[~np.isfinite(array)] = np.nan
 
     medians = np.full(array.shape[1], np.nan, dtype=np.float64)
     for column in range(array.shape[1]):
@@ -46,7 +48,7 @@ def median_impute_by_column(
 def main() -> None:
     stores = np.array(["Jaipur", "Delhi", "Mumbai", "Bengaluru"])
     products = np.array(["Laptop", "Mouse", "Keyboard", "Monitor", "Camera"])
-    sales = np.array(
+    raw_sales = np.array(
         [
             [12, np.nan, 8, 5, np.nan],
             [9, 14, np.nan, 7, np.nan],
@@ -55,6 +57,11 @@ def main() -> None:
         ],
         dtype=np.float64,
     )
+
+    original_nan_mask = np.isnan(raw_sales)
+    infinite_mask = np.isinf(raw_sales)
+    non_finite_mask = ~np.isfinite(raw_sales)
+    sales = np.where(np.isfinite(raw_sales), raw_sales, np.nan)
 
     print("=" * 66)
     print("          RETAIL MISSING-DATA QUALITY REPORT")
@@ -66,18 +73,19 @@ def main() -> None:
 
     print("\n1. DETECTING MISSING AND NON-FINITE VALUES")
     missing_mask = np.isnan(sales)
-    non_finite_mask = ~np.isfinite(sales)
-    print("Missing mask:\n", missing_mask)
+    print("Missing mask after normalization:\n", missing_mask)
+    print("Original NaN cells:", np.count_nonzero(original_nan_mask))
+    print("Infinite cells normalized to NaN:", np.count_nonzero(infinite_mask))
     print("Missing cells:", np.count_nonzero(missing_mask))
     print("Missing by store:", np.sum(missing_mask, axis=1))
     print("Missing by product:", np.sum(missing_mask, axis=0))
-    print("Non-finite cells:", np.count_nonzero(non_finite_mask))
+    print("Non-finite cells in original input:", np.count_nonzero(non_finite_mask))
     print("Missing percentage:", f"{missing_mask.mean() * 100:.1f}%")
 
     print("\n2. NAN-AWARE AGGREGATIONS")
     product_means = safe_nanmean(sales, axis=0)
     store_means = safe_nanmean(sales, axis=1)
-    store_counts = np.sum(~missing_mask, axis=1)
+    store_counts = np.sum(np.isfinite(sales), axis=1)
     store_totals = np.nansum(sales, axis=1)
     store_totals = np.where(store_counts > 0, store_totals, np.nan)
     print("Mean units by product:", product_means)
@@ -111,7 +119,7 @@ def main() -> None:
     print("Mask:\n", np.ma.getmaskarray(masked_sales))
     print("Masked mean by product:", masked_product_means)
     print("Filled masked mean:", masked_product_means.filled(np.nan))
-    print("Underlying raw sales remain unchanged:\n", sales)
+    print("Underlying raw sales remain unchanged:\n", raw_sales)
 
     print("\n6. MISSING DATETIME VALUES")
     observation_dates = np.array(
@@ -124,7 +132,7 @@ def main() -> None:
     print("Valid observation dates:", observation_dates[~date_missing])
 
     print("\n7. ROW-LEVEL DATA QUALITY")
-    missing_per_store = np.sum(np.isnan(sales), axis=1)
+    missing_per_store = np.sum(~np.isfinite(sales), axis=1)
     complete_store_mask = missing_per_store == 0
     acceptable_store_mask = missing_per_store <= 2
     print("Missing values per store:", missing_per_store)
@@ -132,13 +140,14 @@ def main() -> None:
     print("Stores with at most two missing products:", stores[acceptable_store_mask])
 
     print("\n8. FINAL QUALITY SUMMARY")
-    observed_cells = sales.size - np.count_nonzero(missing_mask)
+    observed_cells = np.count_nonzero(np.isfinite(sales))
     print("Total cells:", sales.size)
     print("Observed cells:", observed_cells)
     print("Missing cells:", np.count_nonzero(missing_mask))
     print("Observed-data coverage:", f"{observed_cells / sales.size * 100:.1f}%")
     print("Original data shape preserved:", imputed_sales.shape == sales.shape)
-    print("Original data still contains its missing markers:", np.isnan(sales).any())
+    print("Raw input still contains original NaN markers:", np.isnan(raw_sales).any())
+    print("Raw input still contains original infinities:", np.isinf(raw_sales).any())
 
     print("\n" + "=" * 66)
     print("MISSING-DATA ANALYSIS COMPLETED")

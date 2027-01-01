@@ -53,6 +53,9 @@ product-sales observations.
 - np.isnan identifies NaN; np.isfinite also excludes positive and negative infinity.
 - NaN is not equal to itself, so use np.isnan rather than equality comparisons.
 - A valid zero must not automatically be treated as missing.
+- Positive and negative infinity are invalid observations. The integrated
+  pipeline normalizes them to NaN before aggregation and median imputation.
+- Raw input should be preserved separately so normalization remains auditable.
 - A sentinel such as -999 is missing only when the data documentation defines it that way.
 - np.nanmean and np.nanmedian ignore NaN, but all-missing slices need explicit handling.
 - np.nansum returns zero for all-NaN slices by default. Check valid counts before interpreting that result.

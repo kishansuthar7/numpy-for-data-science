@@ -17,6 +17,7 @@ dist/
 # Test / coverage / tooling caches
 .pytest_cache/
 .coverage
+.coverage.*
 htmlcov/
 .ruff_cache/
 .mypy_cache/
@@ -32,6 +33,9 @@ Thumbs.db
 .env.*
 !.env.example
 
-# Generated outputs (keep folder placeholders)
+# Generated root outputs
 outputs/generated/*
 !outputs/generated/.gitkeep
+
+# Regeneratable Module 18 analytical reports
+learning/18_integration_capstone/outputs/*.npz

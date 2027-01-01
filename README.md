@@ -1,101 +1,160 @@
 # NumPy for Data Science
 
-A practical, code-first NumPy repository covering numerical computing, data
-analysis, and the mathematical foundations used in machine learning.
+A practical, code-first NumPy curriculum covering numerical computing,
+data analysis, scientific operations, and mathematical foundations used
+in machine learning.
 
-> Learning pace is flexible. Progress is measured by concepts understood,
-> working implementations, tests, and documented results—not elapsed days.
+The repository contains 18 learning modules, practical exercises,
+automated tests, and an integration capstone.
 
-## Learning goals
+## Learning objectives
 
-- Understand arrays, shapes, dtypes, indexing, and memory behaviour.
-- Manipulate numerical datasets safely and efficiently.
-- Apply statistical operations, broadcasting, and vectorization.
-- Use NumPy linear algebra for machine-learning calculations.
-- Write readable, reusable, tested Python code.
-- Build independent portfolio projects around meaningful problems.
+- Understand NumPy arrays, shapes, dimensions, dtypes, and memory.
+- Manipulate numerical data using indexing and slicing.
+- Restructure arrays and combine datasets.
+- Apply statistical and mathematical operations.
+- Use broadcasting, vectorization, and universal functions.
+- Explore probability, random sampling, and simulation.
+- Apply linear algebra to numerical problems.
+- Handle missing values, structured arrays, dates, strings, and bytes.
+- Explore signal processing, polynomial mathematics, and advanced NumPy.
+- Build reproducible and testable numerical projects.
+
+## Curriculum
+
+| Module | Topic |
+|---|---|
+| 01 | Python Lists vs NumPy Arrays |
+| 02 | Indexing and Slicing |
+| 03 | Array Manipulation |
+| 04 | Statistics and Mathematics |
+| 05 | Broadcasting and Vectorization |
+| 06 | Random Number Generation and Probability |
+| 07 | Linear Algebra |
+| 08 | Performance and Numerical Quality |
+| 09 | Sorting, Searching, Filtering, and Set Operations |
+| 10 | Missing Data and Masked Arrays |
+| 11 | Structured Arrays and Record Arrays |
+| 12 | NumPy Input and Output |
+| 13 | String and Byte Operations |
+| 14 | Advanced Date and Time Operations |
+| 15 | Fourier Transform and Signal Analysis |
+| 16 | Polynomial Mathematics |
+| 17 | Advanced NumPy Operations |
+| 18 | Integration Capstone: Retail Sales Intelligence |
 
 ## Repository structure
 
-```text
-numpy-for-data-science/
-├── docs/
-│   └── benchmarks/       # Measured results and environment notes
-├── learning/
-│   └── 01_fundamentals/
-│       ├── examples/     # Topic demonstrations
-│       └── exercises/    # Practical exercises
-├── scripts/              # Small project utilities
-├── src/                  # Reusable package code as it is introduced
-├── tests/                # Automated tests
-├── outputs/              # Generated outputs (not committed)
-├── .gitignore
-├── pyproject.toml
-├── requirements.txt
-├── requirements-dev.txt
-├── PROGRESS.md
-└── README.md
-```
+    numpy-for-data-science/
+    ├── docs/
+    │   └── benchmarks/
+    ├── learning/
+    │   ├── 01_fundamentals/
+    │   ├── 02_indexing_and_slicing/
+    │   ├── 03_array_manipulation/
+    │   ├── 04_statistics_and_mathematics/
+    │   ├── 05_broadcasting_and_vectorization/
+    │   ├── 06_random_number_generation_and_probability/
+    │   ├── 07_linear_algebra/
+    │   ├── 08_performance_and_numerical_quality/
+    │   ├── 09_sorting_searching_filtering_and_set_operations/
+    │   ├── 10_missing_data_and_masked_arrays/
+    │   ├── 11_structured_arrays_and_record_arrays/
+    │   ├── 12_numpy_input_and_output/
+    │   ├── 13_string_and_byte_operations/
+    │   ├── 14_advanced_date_and_time_operations/
+    │   ├── 15_fourier_transform_and_signal_analysis/
+    │   ├── 16_polynomial_mathematics/
+    │   ├── 17_advanced_numpy_operations/
+    │   └── 18_integration_capstone/
+    ├── src/
+    │   └── numpy_mastery/
+    ├── tests/
+    ├── scripts/
+    ├── outputs/
+    ├── pyproject.toml
+    ├── requirements.txt
+    ├── requirements-dev.txt
+    ├── PROGRESS.md
+    └── README.md
 
-## Environment setup (Windows PowerShell)
+## Environment setup
 
-Run these commands from the repository root:
+The following commands use Windows PowerShell.
 
-```powershell
-python --version
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python.exe -c "import numpy as np; print('NumPy:', np.__version__)"
-```
+Run them from the repository root:
 
-Virtual-environment activation is optional. Calling `.venv\Scripts\python.exe`
-directly avoids PowerShell execution-policy issues.
+    python --version
 
-## Run tests and quality checks
+    python -m venv .venv
 
-```powershell
-.\.venv\Scripts\python.exe -m pytest
-.\.venv\Scripts\ruff.exe check .
-.\.venv\Scripts\ruff.exe format --check .
-```
+    .\.venv\Scripts\python.exe -m pip install --upgrade pip
 
-## Current learning module
+    .\.venv\Scripts\python.exe -m pip install -e . -r requirements-dev.txt
 
-**Module 01 — Python Lists vs NumPy Arrays**
+    .\.venv\Scripts\python.exe -c "import numpy as np; print('NumPy:', np.__version__)"
 
-- Main demonstration: `learning/01_fundamentals/examples/`
-- Five practical exercises: `learning/01_fundamentals/exercises/`
-- Module guide: `learning/01_fundamentals/README.md`
-- Local benchmark record: `docs/benchmarks/module-01-baseline.md`
+Virtual-environment activation is optional. Calling the environment's
+Python executable directly avoids PowerShell execution-policy issues.
 
-## How we work
+## Run learning examples
 
-1. Understand the concept and its real-world use.
-2. Implement examples in normal `.py` files (not notebooks).
-3. Complete exercises and inspect actual outputs.
-4. Run tests and static quality checks.
-5. Review code, documentation, and repository hygiene.
-6. Commit a coherent, tested milestone with a meaningful message.
+Module 01:
 
-No fixed study schedule and no artificial commit activity. Only meaningful,
-reviewed work is committed.
+    .\.venv\Scripts\python.exe learning\01_fundamentals\examples\01_python_lists_vs_numpy_arrays.py
+
+Module 18 capstone:
+
+    .\.venv\Scripts\python.exe learning\18_integration_capstone\run_capstone.py
+
+Refer to each module's README for its execution instructions.
+
+## Tests and quality checks
+
+Run the complete test suite:
+
+    .\.venv\Scripts\python.exe -m pytest -q
+
+Run Ruff linting:
+
+    .\.venv\Scripts\python.exe -m ruff check .
+
+Check formatting:
+
+    .\.venv\Scripts\python.exe -m ruff format --check .
+
+The repository contains multiple levels of testing:
+
+- Smoke tests verify that scripts execute and produce expected output.
+- Regression tests target previously identified bugs and edge cases.
+- Numerical tests compare selected results against independently computed
+  expected values.
+
+Testing coverage is not uniform across all modules. A passing test suite
+does not prove that every numerical operation or input combination is correct.
+See `tests/README.md` for details.
+
+## Development workflow
+
+1. Understand the real-world scenario represented by the example.
+2. Implement concepts in normal Python files.
+3. Run examples and interpret their output.
+4. Complete and review exercises.
+5. Add correctness and edge-case tests.
+6. Run Ruff and the complete test suite.
+7. Update documentation.
+8. Commit a coherent and verified milestone.
 
 ## Git workflow
 
-This repository is intended to be pushed to the public GitHub repository
-`kishansuthar7/numpy-for-data-science`. Never commit `.venv`, secrets, or
-large generated files. Stage only intended source, tests, and documentation.
+Repository:
 
-## Quality standards
+https://github.com/kishansuthar7/numpy-for-data-science
 
-- Clear names and focused functions.
-- Type hints and docstrings where they improve clarity.
-- Input validation and edge-case tests where applicable.
-- Reproducible experiments and genuine measurements.
-- Documented limitations; no invented results or performance claims.
+Stage only intended changes. Never commit virtual environments, secrets,
+caches, or unreviewed generated artifacts.
 
 ## License
 
-No license has been added yet. Until a license is selected, the repository's
-contents are not automatically granted an open-source reuse license.
+No license has been added yet. Public availability on GitHub does not
+automatically grant an open-source reuse license.

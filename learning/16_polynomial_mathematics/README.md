@@ -71,6 +71,12 @@ Extrapolation predicts outside that range.
 
 High-degree polynomials can behave unpredictably outside the training range.
 
+## Input contract
+
+The reusable helpers accept non-empty, one-dimensional, finite, real numeric
+arrays. Numeric strings, boolean arrays, complex values, NaN, and infinities
+are rejected rather than silently converted into measurements.
+
 ## Exercises
 
 1. Representation and evaluation

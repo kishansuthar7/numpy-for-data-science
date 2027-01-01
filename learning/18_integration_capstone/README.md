@@ -46,6 +46,18 @@ tests/test_module_18.py
 Missing observations will be replaced using the mean of their product column.
 Columns containing only missing values will be rejected.
 
+## Metric interpretation
+
+All downstream calculations use the cleaned sales matrix, including
+mean-imputed observations.
+
+Product, category, weekday, total-unit, and revenue aggregates therefore
+include estimated values. They should not be interpreted as fully observed
+transaction totals.
+
+Rolling averages and the baseline forecast also use the cleaned data.
+The console report displays the number of imputed observations per product.
+
 ## Forecasting
 A least-squares linear trend will provide a seven-day baseline.
 It does not explicitly model weekday seasonality or future events.

@@ -116,11 +116,11 @@ def main() -> None:
     print("Corresponding stores:", stores[recent_mask])
     print("Chronological stores:", stores[chronological_order])
 
-    print("\n9. DELIVERY SLA SUMMARY")
+    print("\n9. DELIVERY SLA SUMMARY (5 CALENDAR DAYS)")
     promised = order_dates + np.timedelta64(5, "D")
     late = valid_delivery & (delivery_dates > promised)
     on_time = valid_delivery & ~late
-    print("Promised dates:", promised)
+    print("Promised dates (order date + 5 calendar days):", promised)
     print("Late completed orders:", int(np.count_nonzero(late)))
     print("On-time completed orders:", int(np.count_nonzero(on_time)))
     print("Pending delivery dates:", int(np.count_nonzero(~valid_delivery)))

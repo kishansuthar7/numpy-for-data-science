@@ -61,6 +61,26 @@ Run from the repository root:
 - Validate array dimensions and finite values before calculations.
 - A benchmark from one machine is not a universal performance claim.
 
+## Transform input contract
+
+The Python-loop and vectorized transformation functions share the same
+input contract:
+
+- Input must be a numerical real array.
+- Input must contain finite values.
+- Values must be non-negative because the transformation includes a
+  square-root operation.
+- At least one array dimension is required.
+- Both implementations preserve the input shape.
+- Invalid data types raise `TypeError`.
+- Negative and non-finite values raise `ValueError`.
+
+The benchmark repeat count must be a positive integer. Boolean values are
+not accepted as repeat counts.
+
+Benchmark timings include the shared input-validation work. They represent
+the end-to-end function cost for the supplied workload, not an isolated
+measurement of the arithmetic expression alone.
 ## Practical Project
 
 Retail Numerical Quality Dashboard:

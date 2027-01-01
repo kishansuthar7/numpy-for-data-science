@@ -1,0 +1,17 @@
+# Automatically detect text files.
+* text=auto
+
+# Keep source and documentation line endings consistent.
+*.py text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.txt text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Binary NumPy reports.
+*.npz binary

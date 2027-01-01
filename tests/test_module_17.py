@@ -1,6 +1,7 @@
 """Tests for Module 17: Advanced NumPy Operations."""
 
 import importlib.util
+import subprocess
 import sys
 from pathlib import Path
 
@@ -113,7 +114,21 @@ def test_top_k_rejects_non_finite_scores():
         MODULE.top_k_indices([1, np.nan, 3], 2)
 
 
-def test_all_example_and_exercise_scripts_compile():
+@pytest.mark.parametrize(
+    "values",
+    [
+        ["1.0", "2.0"],
+        [True, False],
+        [1 + 2j, 3 + 4j],
+    ],
+    ids=["numeric-strings", "booleans", "complex-values"],
+)
+def test_finite_vector_rejects_non_real_numeric_inputs(values):
+    with pytest.raises(ValueError, match="real numeric values"):
+        MODULE.finite_vector(values, "values")
+
+
+def test_all_example_and_exercise_scripts_execute():
     module = ROOT / "learning" / "17_advanced_numpy_operations"
 
     scripts = [
@@ -124,5 +139,16 @@ def test_all_example_and_exercise_scripts_compile():
     assert len(scripts) == 9
 
     for path in scripts:
-        source = path.read_text(encoding="utf-8")
-        compile(source, str(path), "exec")
+        result = subprocess.run(
+            [sys.executable, str(path)],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=30,
+        )
+        assert result.returncode == 0, (
+            f"Script failed: {path.name}\n"
+            f"STDOUT:\n{result.stdout}\n"
+            f"STDERR:\n{result.stderr}"
+        )

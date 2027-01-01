@@ -8,16 +8,16 @@ import numpy as np
 
 
 def format_bytes(num_bytes: int) -> str:
-    """Format a byte count using a readable binary unit."""
+    """Format a byte count using readable binary units."""
     size = float(num_bytes)
+    units = ("B", "KiB", "MiB", "GiB", "TiB", "PiB", "EiB")
+    unit_index = 0
 
-    for unit in ("B", "KiB", "MiB", "GiB"):
-        if size < 1024 or unit == "GB":
-            return f"{size:,.2f} {unit}"
-
+    while size >= 1024 and unit_index < len(units) - 1:
         size /= 1024
+        unit_index += 1
 
-    return f"{size:,.2f} GiB"
+    return f"{size:,.2f} {units[unit_index]}"
 
 
 def show_basic_behavior() -> None:

@@ -10,6 +10,7 @@ def median_impute_columns(
     array = np.asarray(values, dtype=np.float64).copy()
     if array.ndim != 2:
         raise ValueError("Input must be a two-dimensional matrix.")
+    array[~np.isfinite(array)] = np.nan
 
     medians = np.full(array.shape[1], np.nan, dtype=np.float64)
     for column in range(array.shape[1]):

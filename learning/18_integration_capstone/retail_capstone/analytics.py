@@ -74,6 +74,13 @@ def load_and_clean_sales_data(csv_path: str | Path) -> dict:
     if np.any(np.diff(dates.astype(np.int64)) <= 0):
         raise ValueError("Dates must be strictly increasing.")
 
+    daily_dates = dates.astype("datetime64[D]")
+    expected_dates = daily_dates[0] + np.arange(dates.size).astype("timedelta64[D]")
+    if not np.array_equal(daily_dates, expected_dates):
+        raise ValueError(
+            "Dates must contain one consecutive daily record per calendar day."
+        )
+
     raw_sales = np.genfromtxt(
         path,
         delimiter=",",
@@ -95,6 +102,8 @@ def load_and_clean_sales_data(csv_path: str | Path) -> dict:
 
     if np.any(raw_sales[observed_mask] < 0):
         raise ValueError("Observed sales cannot be negative.")
+    if np.any(raw_sales[observed_mask] != np.floor(raw_sales[observed_mask])):
+        raise ValueError("Observed sales counts must be whole numbers.")
 
     missing_mask = np.isnan(raw_sales)
     missing_counts = missing_mask.sum(axis=0)
@@ -144,6 +153,13 @@ def analyze_sales(data: dict) -> dict:
 
     if np.any(np.diff(dates.astype(np.int64)) <= 0):
         raise ValueError("Dates must be strictly increasing.")
+
+    daily_dates = dates.astype("datetime64[D]")
+    expected_dates = daily_dates[0] + np.arange(dates.size).astype("timedelta64[D]")
+    if not np.array_equal(daily_dates, expected_dates):
+        raise ValueError(
+            "Dates must contain one consecutive daily record per calendar day."
+        )
 
     if not np.isfinite(sales).all() or np.any(sales < 0):
         raise ValueError("Cleaned sales must be finite and non-negative.")

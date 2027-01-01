@@ -6,6 +6,7 @@ import numpy as np
 def safe_nanmean(values: np.ndarray, axis: int) -> np.ndarray:
     """Return means while leaving all-missing slices as NaN."""
     array = np.asarray(values, dtype=np.float64)
+    array = np.where(np.isfinite(array), array, np.nan)
     counts = np.sum(~np.isnan(array), axis=axis)
     totals = np.nansum(array, axis=axis)
     return np.divide(
@@ -21,6 +22,8 @@ def main() -> None:
         [[10, np.nan, 30], [20, 40, np.nan], [np.nan, np.nan, np.nan]],
         dtype=np.float64,
     )
+    sales = np.where(np.isfinite(sales), sales, np.nan)
+
     print("EXERCISE 02: NAN-AWARE AGGREGATION")
     print("Sales matrix:\n", sales)
     print("NaN sum:", np.nansum(sales, axis=0))

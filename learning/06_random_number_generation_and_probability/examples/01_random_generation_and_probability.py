@@ -43,7 +43,12 @@ def simulate_inventory(
     total_fulfilled = np.sum(units_fulfilled, axis=1)
     total_lost = np.sum(units_lost, axis=1)
 
-    fill_rate = total_fulfilled / total_demand
+    fill_rate = np.divide(
+        total_fulfilled,
+        total_demand,
+        out=np.full(total_demand.shape, np.nan, dtype=np.float64),
+        where=total_demand > 0,
+    )
     availability = 1 - stockout_probability
 
     print("\n8. RETAIL INVENTORY SIMULATION")
@@ -55,7 +60,11 @@ def simulate_inventory(
         print(f"Daily stock level: {daily_stock[index]}")
         print(f"Stockout probability: {stockout_probability[index]:.2%}")
         print(f"Availability: {availability[index]:.2%}")
-        print(f"Fill rate: {fill_rate[index]:.2%}")
+        if np.isnan(fill_rate[index]):
+            fill_rate_display = "N/A (no demand)"
+        else:
+            fill_rate_display = f"{fill_rate[index]:.2%}"
+        print(f"Fill rate: {fill_rate_display}")
         print(f"Total units lost: {total_lost[index]}")
 
 

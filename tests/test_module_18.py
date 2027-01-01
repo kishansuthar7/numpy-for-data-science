@@ -204,6 +204,40 @@ def test_loader_rejects_non_chronological_dates(generated_dataset):
         ANALYTICS.load_and_clean_sales_data(generated_dataset)
 
 
+def test_loader_rejects_missing_calendar_day(generated_dataset):
+    lines = generated_dataset.read_text(encoding="utf-8").splitlines()
+    del lines[30]
+    generated_dataset.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    with pytest.raises(ValueError, match="consecutive daily record"):
+        ANALYTICS.load_and_clean_sales_data(generated_dataset)
+
+
+def test_analyze_sales_rejects_non_consecutive_dates(cleaned_data):
+    data = dict(cleaned_data)
+    dates = cleaned_data["dates"].copy()
+    dates[1:] += np.timedelta64(1, "D")
+    data["dates"] = dates
+
+    with pytest.raises(ValueError, match="consecutive daily record"):
+        ANALYTICS.analyze_sales(data)
+
+
+def test_loader_rejects_fractional_sales(generated_dataset):
+    lines = generated_dataset.read_text(encoding="utf-8").splitlines()
+    columns = lines[1].split(",")
+    columns[1] = "12.5"
+    lines[1] = ",".join(columns)
+
+    generated_dataset.write_text(
+        "\n".join(lines) + "\n",
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="whole numbers"):
+        ANALYTICS.load_and_clean_sales_data(generated_dataset)
+
+
 def test_loader_rejects_negative_sales(generated_dataset):
     lines = generated_dataset.read_text(encoding="utf-8").splitlines()
     columns = lines[1].split(",")
